@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monuments of India</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair Display&display=swap" rel="stylesheet">
+    <style>
+        /* Basic Styling */
+        body {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #f9f7d9, #f3d1f4);
+            overflow-x: hidden;
+            color: #333;
+            animation: bgGradient 15s ease infinite;
+        }
+
+        @keyframes bgGradient {
+            0%, 100% { background-color: #f9f7d9; }
+            50% { background-color: #f3d1f4; }
+        }
+
+        .header {
+            background-color: #ff6f61;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            font-size: 2em;
+            box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Home Button at Top Left */
+        .home-button {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #3bbfba;
+            color: white;
+            padding: 10px 20px;
+            font-size: 1em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .home-button:hover {
+            background-color: #2a9d8f;
+            transform: translateY(-3px);
+        }
+
+        /* Container for monuments */
+        .container {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #ff6f61;
+            margin-bottom: 20px;
+        }
+
+        /* Monument Card Styling */
+        .monument-card {
+            background: #fff;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 800px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .monument-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .monument-card img {
+            width: 200px;
+            height: 200px;
+            border-radius: 15px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .monument-card:hover img {
+            transform: rotate(3deg) scale(1.1);
+        }
+
+        .monument-details {
+            padding-left: 20px;
+            text-align: left;
+            max-width: 500px;
+        }
+
+        .monument-title {
+            font-size: 1.8em;
+            color: #ff6f61;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .monument-description {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body><!-- Header --><div class="home-button">
+        <a href="{{ url_for('about') }}">Home</a>
+    </div>
+
+
+
+    <!-- Home Button -->
+       <!-- Header with Title -->
+    <div class="header">
+        Monuments of India
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h1>Explore the Timeless Monuments</h1>
+
+        <!-- Taj Mahal Monument Card -->
+        <div class="monument-card">
+            <img src="{{ url_for('static', filename='images/a30.jpg') }}" alt="Taj Mahal">
+            <div class="monument-details">
+                <div class="monument-title">Taj Mahal</div>
+                <div class="monument-description">
+                    Located in Agra, the Taj Mahal is a magnificent marble mausoleum built by Emperor Shah Jahan in memory of his wife Mumtaz Mahal. Known as a symbol of love, its stunning architecture and gardens attract visitors from around the world.
+                </div>
+            </div>
+        </div>
+
+        <!-- Qutub Minar Monument Card -->
+        <div class="monument-card">
+            <img src="{{ url_for('static', filename='images/a31.jpg') }}" alt="Qutub Minar">
+            <div class="monument-details">
+                <div class="monument-title">Qutub Minar</div>
+                <div class="monument-description">
+                    This 73-meter tall minaret is part of the Qutub Complex and was built in the early 13th century by Qutb-ud-din Aibak. It represents early Indo-Islamic architecture.
+                </div>
+            </div>
+        </div>
+
+        <!-- Red Fort Monument Card -->
+        <div class="monument-card">
+            <img src="{{ url_for('static', filename='images/a32.jpg') }}" alt="Red Fort">
+            <div class="monument-details">
+                <div class="monument-title">Red Fort</div>
+                <div class="monument-description">
+                    The Red Fort in Delhi, a UNESCO World Heritage Site, was the main residence of Mughal emperors for nearly 200 years, symbolizing the grandeur of the Mughal era.
+                </div>
+            </div>
+        </div>
+
+        <!-- Humayun's Tomb Monument Card -->
+        <div class="monument-card">
+            <img src="{{ url_for('static', filename='images/a33.jpg') }}" alt="Humayun's Tomb">
+            <div class="monument-details">
+                <div class="monument-title">Humayun's Tomb</div>
+                <div class="monument-description">
+                    A precursor to the Taj Mahal, Humayun’s Tomb in Delhi is a grand structure that showcases the evolution of Mughal architecture, featuring Persian garden layouts.
+                </div>
+            </div>
+        </div>
+
+        <!-- India Gate Monument Card -->
+        <div class="monument-card">
+            <img src="{{ url_for('static', filename='images/a34.jpg') }}" alt="India Gate">
+            <div class="monument-details">
+                <div class="monument-title">India Gate</div>
+                <div class="monument-description">
+                    This war memorial in New Delhi honors Indian soldiers who died during World War I. It is an iconic symbol of India’s strength and valor.
+                </div>
+            </div>
+        </div>
+
+        <!-- Hawa Mahal Monument Card -->
+        <div class="monument-card">
+            <img src="{{ url_for('static', filename='images/a35.jpg') }}" alt="Hawa Mahal">
+            <div class="monument-details">
+                <div class="monument-title">Hawa Mahal</div>
+                <div class="monument-description">
+                    Known as the "Palace of Winds," this stunning five-story palace in Jaipur features 953 windows that allow royal women to observe the street life without being seen.
+                </div>
+            </div>
+        </div>
+
+        <!-- Amer Fort Monument Card -->
+        <div class="monument-card">
+            <img src="{{ url_for('static', filename='images/a36.jpg') }}" alt="Amer Fort">
+            <div class="monument-details">
+                <div class="monument-title">Amer Fort</div>
+                <div class="monument-description">
+                    Located in Jaipur, this hilltop fort blends Hindu and Mughal architecture. It is famous for its grandeur and the exquisite mirror work in the Sheesh Mahal.
+                </div>
+            </div>
+        </div>
+
+        <!-- City Palace Monument Card -->
+        <div class="monument-card">
+            <img src="{{ url_for('static', filename='images/a37.jpg') }}" alt="City Palace">
+            <div class="monument-details">
+                <div class="monument-title">City Palace</div>
+                <div class="monument-description">
+                    A beautiful blend of Mughal and Rajasthani architecture, the City Palace in Jaipur is home to various courtyards, palaces, and museums.
+                </div>
+            </div>
+        </div>
+<!-- Ajanta and Ellora Caves Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a39.jpg') }}" alt="Ajanta and Ellora Caves">
+    <div class="monument-details">
+        <div class="monument-title">Ajanta and Ellora Caves</div>
+        <div class="monument-description">
+            These rock-cut caves feature intricate carvings and sculptures, portraying Buddhist, Hindu, and Jain themes. The Ajanta Caves are known for their murals, while Ellora boasts a massive rock-cut temple complex.
+        </div>
+    </div>
+</div>
+
+<!-- Gateway of India Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a40.jpg') }}" alt="Gateway of India">
+    <div class="monument-details">
+        <div class="monument-title">Gateway of India</div>
+        <div class="monument-description">
+            Built in 1924 to commemorate King George V's visit, this basalt arch monument in Mumbai blends Hindu and Muslim architectural styles, symbolizing India’s colonial history.
+        </div>
+    </div>
+</div>
+
+<!-- Victoria Memorial Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a41.jpg') }}" alt="Victoria Memorial">
+    <div class="monument-details">
+        <div class="monument-title">Victoria Memorial</div>
+        <div class="monument-description">
+            This white marble building was constructed in memory of Queen Victoria. Today, it is a museum displaying artifacts from the British Raj, surrounded by well-maintained gardens.
+        </div>
+    </div>
+</div>
+
+<!-- Konark Sun Temple Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a42.jpg') }}" alt="Konark Sun Temple">
+    <div class="monument-details">
+        <div class="monument-title">Konark Sun Temple</div>
+        <div class="monument-description">
+            Built in the 13th century, this chariot-shaped temple is dedicated to the Sun God. Its architecture, especially the intricately carved wheels, reflects India’s advanced ancient craftsmanship.
+        </div>
+    </div>
+</div>
+
+<!-- Khajuraho Group of Monuments Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a43.jpg') }}" alt="Khajuraho Group of Monuments">
+    <div class="monument-details">
+        <div class="monument-title">Khajuraho Group of Monuments</div>
+        <div class="monument-description">
+            Known for their erotic sculptures and intricate carvings, these temples showcase Nagara-style architecture and provide insights into the spirituality and lifestyle of medieval India.
+        </div>
+    </div>
+</div>
+
+<!-- Sanchi Stupa Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a44.jpg') }}" alt="Sanchi Stupa">
+    <div class="monument-details">
+        <div class="monument-title">Sanchi Stupa</div>
+        <div class="monument-description">
+            Built by Emperor Ashoka in the 3rd century BCE, this Buddhist complex contains stupas and monasteries, symbolizing one of India’s oldest stone structures and a significant Buddhist pilgrimage site.
+        </div>
+    </div>
+</div>
+
+<!-- Meenakshi Temple Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a45.jpg') }}" alt="Meenakshi Temple">
+    <div class="monument-details">
+        <div class="monument-title">Meenakshi Temple</div>
+        <div class="monument-description">
+            Famous for its tall, colorful gopurams (gateway towers), this active Hindu temple complex showcases Dravidian architecture and intricate sculptures, honoring Meenakshi, a form of Parvati.
+        </div>
+    </div>
+</div>
+
+<!-- Mahabalipuram Monuments Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a46.jpg') }}" alt="Mahabalipuram Monuments">
+    <div class="monument-details">
+        <div class="monument-title">Mahabalipuram Monuments</div>
+        <div class="monument-description">
+            This group of monuments, including the Shore Temple and other rock-cut temples, reflects the Dravidian architectural style with bas-relief and monolithic sculptures.
+        </div>
+    </div>
+</div>
+
+<!-- Rani ki Vav Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a47.jpg') }}" alt="Rani ki Vav">
+    <div class="monument-details">
+        <div class="monument-title">Rani ki Vav</div>
+        <div class="monument-description">
+            An 11th-century stepwell, Rani ki Vav showcases exquisite sculptures along its seven levels. It is designed as an inverted temple to highlight the sanctity of water.
+        </div>
+    </div>
+</div>
+
+<!-- Chola Temples Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a48.jpg') }}" alt="Chola Temples">
+    <div class="monument-details">
+        <div class="monument-title">Chola Temples</div>
+        <div class="monument-description">
+            These temples, built by the Chola dynasty, exhibit towering gopurams and architectural brilliance. The Brihadeeswarar Temple in Thanjavur is particularly notable for its grandeur.
+        </div>
+    </div>
+</div>
+
+<!-- Golconda Fort Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a49.jpg') }}" alt="Golconda Fort">
+    <div class="monument-details">
+        <div class="monument-title">Golconda Fort</div>
+        <div class="monument-description">
+            Once the capital of the Qutb Shahi dynasty, this fort is famed for its acoustics, sturdy walls, and hilltop location, showcasing medieval architectural advancements.
+        </div>
+    </div>
+</div>
+
+<!-- Charminar Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a50.jpg') }}" alt="Charminar">
+    <div class="monument-details">
+        <div class="monument-title">Charminar</div>
+        <div class="monument-description">
+            Built in 1591, Charminar with its four grand arches has become a symbol of Hyderabad. It serves as a significant cultural and historical landmark.
+        </div>
+    </div>
+</div>
+
+<!-- Fatehpur Sikri Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a51.jpg') }}" alt="Fatehpur Sikri">
+    <div class="monument-details">
+        <div class="monument-title">Fatehpur Sikri</div>
+        <div class="monument-description">
+            Built by Emperor Akbar, this ancient city served as the capital of the Mughal Empire for a brief period. It is known for its fusion of Persian, Hindu, and Islamic architectural elements.
+        </div>
+    </div>
+</div>
+
+<!-- Mahabodhi Temple Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a52.jpg') }}" alt="Mahabodhi Temple">
+    <div class="monument-details">
+        <div class="monument-title">Mahabodhi Temple</div>
+        <div class="monument-description">
+            A significant Buddhist pilgrimage site, this temple complex marks the place where Gautama Buddha attained enlightenment, symbolizing peace and spirituality.
+        </div>
+    </div>
+</div>
+
+<!-- Rajasthan Hill Forts Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a53.jpg') }}" alt="Rajasthan Hill Forts">
+    <div class="monument-details">
+        <div class="monument-title">Rajasthan Hill Forts</div>
+        <div class="monument-description">
+            This collection includes forts like Chittorgarh, Kumbhalgarh, and Amber, representing the military prowess and architectural innovations of the Rajput kings.
+        </div>
+    </div>
+</div>
+
+<!-- Churches and Convents of Goa Monument Card -->
+<div class="monument-card">
+    <img src="{{ url_for('static', filename='images/a54.jpg') }}" alt="Churches and Convents of Goa">
+    <div class="monument-details">
+        <div class="monument-title">Churches and Convents of Goa</div>
+        <div class="monument-description">
+            Built during the Portuguese colonial era, these churches, including the Basilica of Bom Jesus, exemplify Baroque architecture and Goa’s Christian heritage.
+        </div>
+    </div>
+</div>
+
+
+        <!-- Jantar Mantar Monument Card -->
+        <div class="monument-card">
+            <img src="{{ url_for('static', filename='images/a38.jpg') }}" alt="Jantar Mantar">
+            <div class="monument-details">
+                <div class="monument-title">Jantar Mantar</div>
+                <div class="monument-description">
+                    Built by Maharaja Jai Singh II, this 18th-century astronomical observatory houses the world’s largest stone sundial and various other instruments to measure time and space.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

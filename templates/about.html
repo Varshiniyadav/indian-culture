@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Indian Heritage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        /* Page styling */
+        .about-page {
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            color: #fff;
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            padding: 20px;
+            background-attachment: fixed;
+            overflow-y: auto;
+            transition: background-image 1s ease-in-out;
+        }
+
+        /* Title styling */
+        h1 {
+            font-size: 3em;
+            text-shadow: 4px 4px 10px rgba(0, 0, 0, 0.6), 0px 0px 20px #ff5722;
+            color: #ff9800;
+            animation: vibrantText 7s infinite alternate;
+            margin-bottom: 20px;
+            margin-top: 0;
+        }
+
+        /* Animating title text color */
+        @keyframes vibrantText {
+            0% { color: #ff5722; }
+            25% { color: #ff9800; }
+            50% { color: #4caf50; }
+            75% { color: #2196f3; }
+            100% { color: #ffdd57; }
+        }
+
+        /* Tab link styling */
+        .tabs {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 5px;
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+        }
+
+        .tabs a {
+            font-size: 1.2em;
+            text-decoration: none;
+            color: #ff5722;
+            padding: 8px 20px;
+            border: 2px solid #ff5722;
+            border-radius: 6px;
+            background-color: #fff;
+            transition: background-color 0.3s, transform 0.3s;
+            white-space: nowrap;
+        }
+
+        .tabs a:hover {
+            background-color: #ff5722;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Button styling */
+        button {
+            padding: 8px 16px;
+            font-size: 1em;
+            color: #fff;
+            background-color: #ff5722;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+        }
+
+        button:hover {
+            background-color: #e64a19;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="about-page" id="aboutPage">
+    <div>
+        <h1>Explore the Rich Heritage of India</h1>
+        <div class="tabs">
+            <a href="{{ url_for('festivals') }}">Festivals and Celebrations</a>
+            <a href="{{ url_for('monuments') }}">Historical Monuments and Heritage Sites</a>
+            <a href="{{ url_for('languages') }}">Languages and Dialects</a>
+            <a href="{{ url_for('danceforms') }}">Dance Forms</a>
+            <a href="{{ url_for('music') }}">Music</a>
+            <a href="{{ url_for('philosophy') }}"> Literature and Philosophy</a>
+            <a href="{{ url_for('religion') }}">Religion and Mythology</a>
+            <a href="{{ url_for('wildlife') }}">Cuisines</a>
+            <a href="{{ url_for('blogs_and_articles') }}">Blogs and articles</a>
+            <a href="{{ url_for('share_your_story') }}">Share your story</a>
+        </div>
+        <button onclick="location.href='{{ url_for('home') }}'">Back to Home</button>
+    </div>
+
+    <script>
+        // Array of background images
+        const backgroundImages = [
+            "{{ url_for('static', filename='images/a1.jpg') }}",
+            "{{ url_for('static', filename='images/a2.jpg') }}",
+            "{{ url_for('static', filename='images/a3.jpeg') }}",
+            
+        ];
+
+        // Get the about-page element
+        const aboutPage = document.getElementById('aboutPage');
+        let currentIndex = 0;
+
+        // Function to change background image
+        function changeBackground() {
+            currentIndex = (currentIndex + 1) % backgroundImages.length;
+            aboutPage.style.backgroundImage = `url(${backgroundImages[currentIndex]})`;
+        }
+
+        // Change background every 5 seconds
+        setInterval(changeBackground, 5000);
+
+        // Initialize first background
+        aboutPage.style.backgroundImage = `url(${backgroundImages[currentIndex]})`;
+    </script>
+</body>
+</html>

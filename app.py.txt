@@ -1,0 +1,19 @@
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return render_template('home.html')
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+@app.route('/<culture>')
+def culture_page(culture):
+    # Render template with empty content for now
+    return render_template('culture_template.html', culture=culture.title())
+
+if __name__ == "__main__":
+    app.run(debug=True)

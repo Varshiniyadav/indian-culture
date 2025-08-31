@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Foods | Get-Set-Go</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair Display&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <style>
+      /* Global Styles */
+      body {
+        margin: 0;
+        font-family: 'Playfair Display', serif;
+        background-color: #fdf3e3;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      /* Navbar */
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+        background-color: #ff7f50;
+        color: white;
+      }
+
+      .navbar a {
+        text-decoration: none;
+        color: white;
+        font-weight: bold;
+      }
+
+      /* Header Section */
+      .foods_header {
+        text-align: center;
+        padding: 1.5rem 0;
+      }
+
+      .foods_header h2 {
+        color: #ff6347;
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      /* Food Cards */
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+        padding: 2rem;
+      }
+
+      .box {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        width: 300px;
+        text-align: center;
+        padding: 1.5rem;
+        transition: transform 0.3s;
+      }
+
+      .box:hover {
+        transform: scale(1.05);
+      }
+
+      .box h3 {
+        color: #ff6347;
+        font-size: 1.5rem;
+      }
+
+      .box p {
+        margin: 1rem 0;
+        font-size: 1rem;
+        color: #555;
+      }
+
+      .box button {
+        background-color: #ff7f50;
+        color: white;
+        padding: 0.6rem 1rem;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .box button:hover {
+        background-color: #ff6347;
+      }
+
+      .box button a {
+        text-decoration: none;
+        color: white;
+      }
+.button-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .back-home-button {
+            background-color: #4caf50;
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-home-button:hover {
+            background-color: #45a049;
+            transform: translateY(-5px);
+        }
+
+    </style>
+  </head>
+
+  <body>
+<!-- Header with Home Button -->
+    <div class="back-home-button">
+        <a href="{{ url_for('about') }}">Home</a>
+    </div>
+    
+    <!-- Header -->
+    <div class="foods_header">
+      <h2>INDIAN FOODS</h2>
+    </div>
+<img src="{{ url_for('static', filename='images/e2.jpg') }}">
+<img src="{{ url_for('static', filename='images/e3.jpg') }}">
+<img src="{{ url_for('static', filename='images/e4.jpg') }}">
+<img src="{{ url_for('static', filename='images/e5.jpg') }}">
+<img src="{{ url_for('static', filename='images/e7.jpg') }}">
+<img src="{{ url_for('static', filename='images/e6.jpg') }}">
+
+
+    <!-- Food Cards -->
+    <div class="container">
+      <!-- Food Cards Start -->
+      <div class="box">
+        <h3>Butter Chicken</h3>
+        <p>
+          A creamy tomato-based curry, rich in spices, originating from Punjab.
+        </p>
+        <button>
+          <a href="https://en.wikipedia.org/wiki/Butter_chicken" target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Masala Dosa</h3>
+        <p>
+          A South Indian classic, thin pancake made from rice, stuffed with
+          spiced potatoes.
+        </p>
+        <button>
+          <a href="https://en.wikipedia.org/wiki/Masala_dosa" target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Biryani</h3>
+        <p>
+          A rice dish cooked with fragrant spices, meat, or vegetables,
+          originating from Hyderabad.
+        </p>
+        <button>
+          <a href="https://en.wikipedia.org/wiki/Biryani" target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Pav Bhaji</h3>
+        <p>
+          A street food from Mumbai, consisting of spicy mashed vegetables and
+          buttered bread.
+        </p>
+        <button>
+          <a href="https://en.wikipedia.org/wiki/Pav_bhaji" target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Rogan Josh</h3>
+        <p>
+          A flavorful mutton curry, originating from Kashmir, cooked with
+          yogurt and spices.
+        </p>
+        <button>
+          <a href="https://en.wikipedia.org/wiki/Rogan_josh" target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Vada Pav</h3>
+        <p>
+          A vegetarian burger from Maharashtra, made with spicy potato filling
+          and chutneys.
+        </p>
+        <button>
+          <a href="https://en.wikipedia.org/wiki/Vada_pav" target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Tandoori Chicken</h3>
+        <p>
+          A smoky grilled chicken dish, marinated in yogurt and spices, cooked
+          in a tandoor.
+        </p>
+        <button>
+          <a
+            href="https://en.wikipedia.org/wiki/Tandoori_chicken"
+            target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Fish Curry</h3>
+        <p>
+          A spicy and tangy curry from Kerala, prepared with coconut milk and
+          tamarind.
+        </p>
+        <button>
+          <a href="https://en.wikipedia.org/wiki/Fish_curry" target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Paneer Tikka</h3>
+        <p>
+          A vegetarian delight, marinated cottage cheese grilled with spices
+          and served with chutney.
+        </p>
+        <button>
+          <a href="https://en.wikipedia.org/wiki/Paneer_tikka" target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Idli Sambar</h3>
+        <p>
+          A South Indian breakfast made of steamed rice cakes, served with
+          lentil stew.
+        </p>
+        <button>
+          <a
+            href="https://en.wikipedia.org/wiki/Idli"
+            target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Chole Bhature</h3>
+        <p>
+          A popular North Indian dish consisting of spicy chickpeas and deep-fried
+          bread.
+        </p>
+        <button>
+          <a href="https://en.wikipedia.org/wiki/Chole_bhature" target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Alu Paratha</h3>
+        <p>
+          A stuffed flatbread filled with spiced mashed potatoes, served with
+          yogurt or pickle.
+        </p>
+        <button>
+          <a href="https://en.wikipedia.org/wiki/Paratha" target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Shahi Paneer</h3>
+        <p>
+          A royal vegetarian curry made with paneer in a rich, creamy gravy
+          with aromatic spices.
+        </p>
+        <button>
+          <a href="https://en.wikipedia.org/wiki/Shahi_paneer" target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <div class="box">
+        <h3>Dal Makhani</h3>
+        <p>
+          A North Indian dish made with black lentils and kidney beans, slow-cooked
+          in butter and cream.
+        </p>
+        <button>
+          <a href="https://en.wikipedia.org/wiki/Dal_makhani" target="_blank"
+            >Read More</a
+          >
+        </button>
+      </div>
+      <!-- Food Cards End -->
+    </div>
+  </body>
+</html>

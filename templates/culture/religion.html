@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Religions of India</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: "Playfair Display", serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #2a9d8f;
+            color: #fff;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        /* Religion Section */
+        .religions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .religion-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            text-align: center;
+        }
+
+        .religion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .religion-card h2 {
+            font-size: 1.5rem;
+            color: #2a9d8f;
+            margin-bottom: 10px;
+        }
+
+        .religion-card img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .religion-card p {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Collapsible Section */
+        .details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        input[type="checkbox"] {
+            display: none;
+        }
+
+        input[type="checkbox"]:checked ~ .details {
+            max-height: 300px;
+        }
+
+        label {
+            display: block;
+            cursor: pointer;
+            color: #264653;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #264653;
+            color: #fff;
+        }
+/* Back Button Styles */
+.back-btn {
+    position: absolute;
+    top: 20px; /* Distance from the top */
+    left: 20px; /* Distance from the left */
+    font-size: 1.2rem;
+    color: #fff;
+    background-color: #ff6a88; /* Button color */
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #ff4776; /* Hover color */
+}
+
+    </style>
+</head>
+
+<body>
+<!-- Header with Home Button -->
+    <div class="back-btn">
+        <a href="{{ url_for('about') }}">Home</a>
+    </div>
+    <header>
+        <h1>Religions of India</h1>
+        <p>Explore the rich diversity of beliefs and traditions in India.</p>
+    </header>
+
+    <main>
+        <section class="religions">
+            <!-- Hinduism Card -->
+            <div class="religion-card">
+                <img src="{{ url_for('static', filename='images/c1.jpg') }}" >
+                <h2>Hinduism</h2>
+                <p><strong>Overview:</strong> Hinduism is the largest religion in India and one of the oldest in the world.</p>
+                <input type="checkbox" id="hinduism-toggle">
+                <label for="hinduism-toggle">Learn More</label>
+                <div class="details">
+                    <p><strong>Core Beliefs:</strong> Dharma, Karma, Moksha, and the worship of various deities like Vishnu, Shiva, and Devi.</p>
+                    <p><strong>Sacred Texts:</strong> Vedas, Upanishads, Bhagavad Gita, Ramayana, and Mahabharata.</p>
+                    <p><strong>Festivals:</strong> Diwali, Holi, Navratri, and Pongal.</p>
+                </div>
+            </div>
+
+            <!-- Islam Card -->
+            <div class="religion-card">
+                <img src="{{ url_for('static', filename='images/c2.jpg') }}" >
+
+                <h2>Islam</h2>
+                <p><strong>Overview:</strong> Islam is the second-largest religion in India, introduced during the 7th century.</p>
+                <input type="checkbox" id="islam-toggle">
+                <label for="islam-toggle">Learn More</label>
+                <div class="details">
+                    <p><strong>Core Beliefs:</strong> Submission to Allah, belief in the Quran, and following the Five Pillars of Islam.</p>
+                    <p><strong>Sacred Texts:</strong> Quran and Hadith.</p>
+                    <p><strong>Festivals:</strong> Eid-ul-Fitr, Eid-ul-Adha, and Muharram.</p>
+                </div>
+            </div>
+
+            <!-- Christianity Card -->
+            <div class="religion-card">
+                <img src="{{ url_for('static', filename='images/c3.jpg') }}" >
+
+                <h2>Christianity</h2>
+                <p><strong>Overview:</strong> Christianity arrived in India with St. Thomas in the 1st century CE.</p>
+                <input type="checkbox" id="christianity-toggle">
+                <label for="christianity-toggle">Learn More</label>
+                <div class="details">
+                    <p><strong>Core Beliefs:</strong> Belief in Jesus Christ as the Savior, love for humanity, and the teachings of the Bible.</p>
+                    <p><strong>Sacred Texts:</strong> The Holy Bible.</p>
+                    <p><strong>Festivals:</strong> Christmas, Easter, and Good Friday.</p>
+                </div>
+            </div>
+
+            <!-- Sikhism Card -->
+            <div class="religion-card">
+                <img src="{{ url_for('static', filename='images/c4.jpg') }}" >
+
+                <h2>Sikhism</h2>
+                <p><strong>Overview:</strong> Sikhism was founded in the 15th century in Punjab by Guru Nanak Dev.</p>
+                <input type="checkbox" id="sikhism-toggle">
+                <label for="sikhism-toggle">Learn More</label>
+                <div class="details">
+                    <p><strong>Core Beliefs:</strong> Belief in one God, the teachings of the Ten Gurus, and living a truthful life.</p>
+                    <p><strong>Sacred Texts:</strong> Guru Granth Sahib.</p>
+                    <p><strong>Festivals:</strong> Vaisakhi, Guru Nanak Jayanti, and Hola Mohalla.</p>
+                </div>
+            </div>
+<div class="religion-card">
+                <img src="{{ url_for('static', filename='images/c5.jpg') }}" >
+                <h2>Buddhism</h2>
+                <p><strong>Overview:</strong> Buddhism originated in India in the 5th-6th century BCE with Siddhartha Gautama (Buddha).</p>
+                <input type="checkbox" id="buddhism-toggle">
+                <label for="buddhism-toggle">Learn More</label>
+                <div class="details">
+                    <p><strong>Core Beliefs:</strong> The Four Noble Truths, the Eightfold Path, and Nirvana.</p>
+                    <p><strong>Sacred Texts:</strong> Tripitaka and various sutras.</p>
+                    <p><strong>Festivals:</strong> Buddha Purnima.</p>
+                </div>
+            </div>
+
+            <!-- Jainism -->
+            <div class="religion-card">
+               <img src="{{ url_for('static', filename='images/c6.jpg') }}" >
+                <h2>Jainism</h2>
+                <p><strong>Overview:</strong> Jainism emphasizes non-violence and asceticism, formalized by Lord Mahavira.</p>
+                <input type="checkbox" id="jainism-toggle">
+                <label for="jainism-toggle">Learn More</label>
+                <div class="details">
+                    <p><strong>Core Beliefs:</strong> Ahimsa, truth, and self-discipline.</p>
+                    <p><strong>Sacred Texts:</strong> Agamas and Kalpasutra.</p>
+                    <p><strong>Festivals:</strong> Mahavir Jayanti, Paryushan, and Diwali (Jain version).</p>
+                </div>
+            </div>
+
+            <!-- Zoroastrianism -->
+            <div class="religion-card">
+                <img src="{{ url_for('static', filename='images/c7.jpg') }}" >
+                <h2>Zoroastrianism</h2>
+                <p><strong>Overview:</strong> Introduced in India by Parsis fleeing persecution in Iran.</p>
+                <input type="checkbox" id="zoroastrianism-toggle">
+                <label for="zoroastrianism-toggle">Learn More</label>
+                <div class="details">
+                    <p><strong>Core Beliefs:</strong> Worship of Ahura Mazda, good vs. evil, sanctity of fire.</p>
+                    <p><strong>Sacred Texts:</strong> Avesta.</p>
+                    <p><strong>Festivals:</strong> Navroz and Jamshedi Navroz.</p>
+                </div>
+            </div>
+
+            <!-- Judaism -->
+            <div class="religion-card">
+                <img src="{{ url_for('static', filename='images/c8.jpg') }}" >
+
+                <h2>Judaism</h2>
+                <p><strong>Overview:</strong> Judaism has roots in India over 2,000 years ago with Jewish traders.</p>
+                <input type="checkbox" id="judaism-toggle">
+                <label for="judaism-toggle">Learn More</label>
+                <div class="details">
+                    <p><strong>Core Beliefs:</strong> Monotheism, covenant with God, Torah.</p>
+                    <p><strong>Sacred Texts:</strong> Torah and Talmud.</p>
+                    <p><strong>Festivals:</strong> Passover, Rosh Hashanah, and Yom Kippur.</p>
+                </div>
+            </div>
+
+            <!-- Tribal Religions -->
+            <div class="religion-card">
+                <img src="{{ url_for('static', filename='images/c9.jpg') }}" >
+                <h2>Tribal Religions</h2>
+                <p><strong>Overview:</strong> Indigenous tribes practice nature worship and ancestral reverence.</p>
+                <input type="checkbox" id="tribal-toggle">
+                <label for="tribal-toggle">Learn More</label>
+                <div class="details">
+                    <p><strong>Core Beliefs:</strong> Animism, worship of nature and spirits.</p>
+                    <p><strong>Sacred Practices:</strong> Oral traditions, rituals.</p>
+                    <p><strong>Festivals:</strong> Hornbill Festival, Sarhul (varies by tribe).</p>
+                </div>
+            </div>
+
+            <!-- Baháʼí Faith -->
+            <div class="religion-card">
+                <img src="{{ url_for('static', filename='images/c10.jpg') }}" >
+
+                <h2>Baháʼí Faith</h2>
+                <p><strong>Overview:</strong> The Baháʼí Faith emphasizes unity among all religions and humanity.</p>
+                <input type="checkbox" id="bahai-toggle">
+                <label for="bahai-toggle">Learn More</label>
+                <div class="details">
+                    <p><strong>Core Beliefs:</strong> Oneness of God, religion, and humanity.</p>
+                    <p><strong>Sacred Texts:</strong> Writings of Bahá'u'lláh.</p>
+                    <p><strong>Festivals:</strong> Naw-Ruz and Birth of Bahá'u'lláh.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    </body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Culture & Heritage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        header {
+            background: url('https://source.unsplash.com/1600x600/?india,heritage') no-repeat center center/cover;
+            text-align: center;
+            color: white;
+            padding: 6rem 1rem;
+            background-attachment: fixed;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 2rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 300px;
+            height: 400px;
+            position: relative;
+            transform: scale(1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+
+        .blog-card:hover img {
+            opacity: 0.7;
+        }
+
+        .blog-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            transition: background 0.3s ease;
+        }
+
+        .blog-card:hover .blog-content {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .blog-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .blog-content p {
+            font-size: 0.95rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+
+        .blog-content a {
+            display: inline-block;
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+            background: #ff6b6b;
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .blog-content a:hover {
+            background: #ff3b3b;
+        }
+
+        footer {
+            background: #1a535c;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .blog-card {
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blog-card {
+                width: 100%;
+            }
+        }.back-btn {
+    position: absolute;
+    top: 20px; /* Distance from the top */
+    left: 20px; /* Distance from the left */
+    font-size: 1.2rem;
+    color: #fff;
+    background-color: #ff6a88; /* Button color */
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #ff4776; /* Hover color */
+}
+
+
+    </style>
+</head>
+<body>
+<div class="back-btn">
+        <a href="{{ url_for('about') }}">Home</a>
+    </div>
+
+    <header>
+        <h1>Indian Culture & Heritage</h1>
+        <p>Explore the depth of India's culture and history through these amazing articles and blogs.</p>
+    </header>
+
+    <div class="container">
+        <!-- Blog 1 -->
+        <div class="blog-card">
+            <img src="{{ url_for('static', filename='images/f1.jpg') }}" alt="Taj Mahal">
+            <div class="blog-content">
+                <h3>The Taj Mahal: Eternal Symbol of Love</h3>
+                <p>History and Architecture of Taj Mahal</p>
+                <a href="https://www.britannica.com/topic/Taj-Mahal" target="_blank">Read More</a>        </div>
+        </div>
+        
+        <!-- Blog 2 -->
+        <div class="blog-card">
+            <img src="{{ url_for('static', filename='images/f2.jpg') }}" alt="Varanasi">
+            <div class="blog-content">
+                <h3>Varanasi: The City of Lights</h3>
+                <p>Spiritual Journey through Varanasi</p>
+                <a href="https://www.andreamarchegiani.it/travel-blog/en-india/en-varanasi/varanasi-ghats/" target="_blank">Read More</a>           </div>
+        </div>
+        
+        <!-- Blog 3 -->
+        <div class="blog-card">
+            <img src="{{ url_for('static', filename='images/f3.jpg') }}" alt="Classical Dance">
+            <div class="blog-content">
+                <h3>Indian Classical Music and Dance</h3>
+                <p>Guide to Indian Classical Arts</p>
+                <a href="https://indianraga.com/blog/" target="_blank">Read More</a>
+            </div>
+        </div>
+
+        <!-- Blog 4 -->
+        <div class="blog-card">
+            <img src="{{ url_for('static', filename='images/f4.jpg') }}" alt="Festivals">
+            <div class="blog-content">
+                <h3>Festivals of India</h3>
+                <p>Indian Festivals: Celebrations Across Cultures</p>
+                <a href="https://www.thehosteller.com/blogs/top-10-indian-festivals/" target="_blank">Read More</a>
+            </div>
+        </div>
+
+        <!-- Blog 5 -->
+        <div class="blog-card">
+            <img src="{{ url_for('static', filename='images/f5.jpg') }}" alt="Himalayas">
+            <div class="blog-content">
+                <h3>The Himalayas: Cultural and Spiritual Hub</h3>
+                <p>Cultural Significance of the Himalayas</p>
+                <a href="https://indagare.com/article/travel-as-a-spiritual-quest" target="_blank">Read More</a>
+            </div>
+        </div>
+
+        <!-- Blog 6 -->
+        <div class="blog-card">
+            <img src="{{ url_for('static', filename='images/f7.jpg') }}" alt="Ajanta Ellora Caves">
+            <div class="blog-content">
+                <h3>Ajanta and Ellora Caves: Marvels of Ancient India</h3>
+                <p>Ajanta and Ellora UNESCO World Heritage Site</p>
+                <a href="https://deliciouslydirectionless.com/ajanta-and-ellora-caves-the-essential-guide/" target="_blank">Read More</a>
+            </div>
+        </div>
+
+        <!-- Blog 7 -->
+        <div class="blog-card">
+            <img src="{{ url_for('static', filename='images/f6.jpg') }}" alt="Indian Cuisine">
+            <div class="blog-content">
+                <h3>Indian Cuisine: A Journey Through Spices</h3>
+                <p>Introduction to Indian Cuisine</p>
+                <a href="https://www.balzano.in/blog/a-journey-through-flavors-of-india-regional-cuisine-guide" target="_blank">Read More</a>
+            </div>
+        </div>
+
+        <!-- Blog 8 -->
+        <div class="blog-card">
+            <img src="{{ url_for('static', filename='images/f8.jpg') }}" alt="Ayurveda">
+            <div class="blog-content">
+                <h3>Ayurveda: India's Gift to the World</h3>
+                <p>Ayurveda Overview</p>
+                <a href="https://saatwika.in/blog/" target="_blank">Read More</a>
+            </div>
+        </div>
+
+        <!-- Blog 9 -->
+        <div class="blog-card">
+            <img src="{{ url_for('static', filename='images/f9.jpg') }}" alt="Yoga">
+            <div class="blog-content">
+                <h3>Yoga: India's Path to Physical and Spiritual Well-being</h3>
+                <p>What is Yoga?</p>
+                <a href="https://www.ekhartyoga.com/articles/browse_all" target="_blank">Read More</a>
+            </div>
+        </div>
+
+        <!-- Blog 10 -->
+        <div class="blog-card">
+            <img src="{{ url_for('static', filename='images/f10.jpg') }}" alt="Ramayana">
+            <div class="blog-content">
+                <h3>Explore the Ramayana</h3>
+                <p>Explore the Epic Story of the Ramayana</p>
+                <a href="https://www.mintageworld.com/blog/unheard-stories-of-ramayana/" target="_blank">Read More</a>
+            </div>
+        </div>
+
+    </div>
+
+    
+</body>
+</html>

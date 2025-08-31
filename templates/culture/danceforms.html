@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dance Forms of India</title>
+    <style>
+        /* CSS styles */
+        body {
+            font-family: Playfair Display, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: #fff;
+        }
+
+        .dance-section {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            margin: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .dance-section img {
+            width: 20%; /* Adjust image size */
+            height: auto;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+
+        .dance-description {
+            flex: 1;
+        }
+
+        .dance-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .video-link {
+            display: block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: #fff;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .video-link:hover {
+            background-color: #45a049;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: #fff;
+        }
+.back-btn {
+    position: absolute;
+    top: 20px; /* Distance from the top */
+    left: 20px; /* Distance from the left */
+    font-size: 1.2rem;
+    color: #fff;
+    background-color: #2a9d8f; /* Button color */
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #2a9d8f; /* Hover color */
+}
+
+
+    </style>
+</head>
+<body>
+<div class="back-btn">
+        <a href="{{ url_for('about') }}">Home</a>
+    </div>
+
+<header>
+    <h1>Dance Forms of India</h1>
+</header>
+
+<!-- Bharatanatyam Section -->
+<section id="bharatanatyam" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b1.jpg') }}" alt="Bharatanatyam Dance">
+    <div class="dance-description">
+        <h2>Bharatanatyam - Tamil Nadu</h2>
+        <p>Bharatanatyam, originating from Tamil Nadu, is one of India’s oldest and most revered classical dance forms. Known for its geometric postures and dynamic footwork, it combines grace with strength, featuring a fixed upper body and bent legs. Bharatanatyam is rooted in temple traditions, where it was once performed by temple dancers as a form of worship. The dance incorporates intricate hand gestures (mudras) and expressive facial expressions (abhinaya) to convey emotions and narratives, often depicting stories from Hindu mythology.</p>
+        <a href="https://youtu.be/KCLQ_NR3RmI" class="video-link">Watch a Bharatanatyam Performance</a>
+    </div>
+</section>
+
+<!-- Kathak Section -->
+<section id="kathak" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b2.jpg') }}" alt="Kathak Dance">
+    <div class="dance-description">
+        <h2>Kathak - Uttar Pradesh</h2>
+        <p>Kathak, originating in Uttar Pradesh, has roots in storytelling traditions by wandering Kathakars, or storytellers. This dance form incorporates swift, intricate footwork, rhythmic spins, and expressive gestures to narrate stories, often inspired by episodes from Hindu epics like the Mahabharata and Ramayana. Kathak dancers wear traditional ghungroos (ankle bells), enhancing their rhythmic footwork, which blends seamlessly with fluid, graceful movements. The spins, rapid footwork, and expressive eyes are distinctive to Kathak, making it both visually captivating and deeply expressive.</p>
+        <a href="https://youtu.be/UBYqv21c0Yk" class="video-link">Watch a Kathak Performance</a>
+    </div>
+</section>
+
+<!-- Kathakali Section -->
+<section id="kathakali" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b3.jpg') }}" alt="Kathakali Dance">
+    <div class="dance-description">
+        <h2>Kathakali - Kerala</h2>
+        <p>Kathakali, from Kerala, is a highly stylized classical dance-drama known for its vibrant costumes, detailed makeup, and elaborate masks. Traditionally performed by male dancers, Kathakali brings to life characters from Hindu epics, especially the Mahabharata and Ramayana. Performers undergo hours of makeup and costume preparation to transform into vivid, larger-than-life figures. Kathakali relies heavily on facial expressions and hand gestures to tell complex stories and is accompanied by traditional Carnatic music and percussion, which enhance its dramatic effect.</p>
+        <a href="https://youtu.be/GBbcYtkqVKQ" class="video-link">Watch a Kathakali Performance</a>
+    </div>
+</section>
+
+<!-- Kuchipudi Section -->
+<section id="kuchipudi" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b4.jpg') }}" alt="Kuchipudi Dance">
+    <div class="dance-description">
+        <h2>Kuchipudi - Andhra Pradesh</h2>
+        <p>Kuchipudi, originating from Andhra Pradesh, is unique among classical dance forms for combining dance and drama. Known for its narrative style, Kuchipudi often involves performers speaking dialogue, making it a dance-drama form. The dance is marked by its graceful, flowing movements and intricate footwork. Traditionally, Kuchipudi was performed by male troupes in village squares, but today, both men and women perform it on stage worldwide. One well-known element of Kuchipudi is the Tarangam, where dancers balance on the edge of a brass plate while performing rhythmic movements.</p>
+        <a href="https://youtu.be/ko5sKNuSLbs" class="video-link">Watch a Kuchipudi Performance</a>
+    </div>
+</section>
+
+<!-- Manipuri Section -->
+<section id="manipuri" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b5.jpg') }}" alt="Manipuri Dance">
+    <div class="dance-description">
+        <h2>Manipuri - Manipur</h2>
+        <p>Manipuri, from the northeastern state of Manipur, is a dance form associated with spirituality and devotion, especially themes related to the Hindu god Krishna and Radha. Unlike other classical forms, Manipuri is characterized by soft, flowing movements that reflect a sense of grace and gentleness. Performers wear elaborate costumes, with women dressed in voluminous skirts and men often portraying Krishna in vibrant costumes. The dance is accompanied by traditional Manipuri music, adding to its divine and serene atmosphere.</p>
+        <a href="https://youtu.be/XQI0T5Kjw9E" class="video-link">Watch a Manipuri Performance</a>
+    </div>
+</section>
+
+<!-- Mohiniyattam Section -->
+<section id="mohiniyattam" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b6.jpg') }}" alt="Mohiniyattam Dance">
+    <div class="dance-description">
+        <h2>Mohiniyattam - Kerala</h2>
+        <p>Mohiniyattam, also from Kerala, is a graceful and lyrical dance form traditionally performed by women. Known as the "dance of the enchantress," Mohiniyattam is characterized by its slow, swaying movements that mimic the gentle flow of a river. The dancer’s movements, accompanied by soft expressions, embody femininity, elegance, and devotional storytelling, often inspired by themes from Hindu mythology. The form is set to Carnatic music and includes elements such as swaying hips and expressive eyes, creating a delicate, hypnotic effect.</p>
+        <a href="https://youtu.be/ItF69OVkyqI" class="video-link">Watch a Mohiniyattam Performance</a>
+    </div>
+</section>
+
+<!-- Odissi Section -->
+<section id="odissi" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b7.jpg') }}" alt="Odissi Dance">
+    <div class="dance-description">
+        <h2>Odissi - Odisha</h2>
+        <p>Odissi, from Odisha, is an intricate and expressive dance form that draws inspiration from the temple sculptures of the region. Known for its sculpturesque poses and fluid movements, Odissi often focuses on devotion to Lord Jagannath. It combines soft, lyrical movements with rhythmic footwork, using gestures and facial expressions to convey both spiritual and human emotions. One of the unique aspects of Odissi is the tribhanga posture, where the body is divided into three bends, giving it a distinct look that resembles the poses found in temple carvings.</p>
+        <a href="https://youtu.be/LUHrTwrC3wU" class="video-link">Watch an Odissi Performance</a>
+    </div>
+</section>
+
+<!-- Sattriya Section -->
+<section id="sattriya" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b8.jpg') }}" alt="Sattriya Dance">
+    <div class="dance-description">
+        <h2>Sattriya - Assam</h2>
+        <p>Sattriya, from Assam, was introduced by the saint-scholar Sankardev in the 15th century as a medium to spread Vaishnavism. Originally performed by male monks in Assam's monasteries, Sattriya incorporates storytelling elements, with dancers using hand gestures, facial expressions, and rhythmic footwork to depict mythological themes. Sattriya was recognized as a classical dance form in 2000, making it one of the more recent additions to India’s classical dance repertoire. Known for its devotion-centered narratives, Sattriya dance is performed with simplicity yet profound spirituality, often accompanied by traditional Assamese music and instruments.</p>
+        <a href="https://youtu.be/eb9jFeNKEQM" class="video-link">Watch a Sattriya Performance</a>
+    </div>
+</section>
+<!-- Bihu Section -->
+<section id="bihu" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b9.jpg') }}" alt="Bihu Dance">
+    <div class="dance-description">
+        <h2>Bihu - Assam</h2>
+        <p>Bihu is a vibrant and joyous folk dance performed during the Bihu festival in Assam, marking the Assamese New Year and the arrival of spring. This energetic dance reflects themes of fertility, love, and community spirit. Male and female dancers perform together in traditional attire, moving rhythmically to the beats of the dhol, pepa (buffalo horn pipe), and other indigenous instruments. The dance features lively steps, swaying hips, and clapping, symbolizing the agricultural prosperity of the region.</p>
+<a href="https://youtu.be/1cGdw8AzVnM" class="video-link">Watch a Bihu Performance</a>
+    </div>
+</section>
+
+<!-- Ghoomar Section -->
+<section id="ghoomar" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b10.jpg') }}" alt="Ghoomar Dance">
+    <div class="dance-description">
+        <h2>Ghoomar - Rajasthan</h2>
+        <p>Ghoomar is a traditional dance of Rajasthan, originally performed by the Bhil tribe and later adopted by the Rajput communities. It is characterized by graceful spinning movements, intricate hand gestures, and vibrant costumes like ghagras (skirts). Performed by women, Ghoomar is usually a part of festive celebrations and social gatherings. The fluid twirls of the dancers create mesmerizing patterns, symbolizing grace and cultural pride.</p>
+<a href="https://youtu.be/OXjyeKwXp3o" class="video-link">Watch a Ghoomar Performance</a>
+    </div>
+</section>
+
+<!-- Garba Section -->
+<section id="garba" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b11.jpg') }}" alt="Garba Dance">
+    <div class="dance-description">
+        <h2>Garba - Gujarat</h2>
+        <p>Garba is a spirited circular dance performed during Navratri to honor Goddess Durga. Participants, often dressed in traditional chaniya cholis and kediyas, dance around a central lamp or deity, symbolizing the circle of life. The dance involves rhythmic claps, steps, and coordinated movements set to folk songs and beats. Garba reflects community bonding and spiritual devotion, with its vibrant energy attracting participants of all ages.</p>
+<a href="https://youtu.be/HQQXY-LMM4M" class="video-link">Watch a Garba Performance</a>
+    </div>
+</section>
+
+<!-- Dandiya Raas Section -->
+<section id="dandiya" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b12.jpg') }}" alt="Dandiya Raas Dance">
+    <div class="dance-description">
+        <h2>Dandiya Raas - Gujarat</h2>
+        <p>Dandiya Raas, also performed during Navratri, is an energetic dance using decorated sticks (dandiyas). Representing the battle between Goddess Durga and the demon Mahishasura, dancers form concentric circles and rhythmically strike their sticks in unison. Accompanied by traditional music and fast-paced beats, Dandiya Raas showcases the cultural dynamism and festive spirit of Gujarat.</p>
+    <a href="https://youtu.be/wRJd1_nFWqY" class="video-link">Watch a Dandiya Performance</a>
+</div>
+</section>
+<!-- Bhangra Section -->
+<section id="bhangra" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b13.jpg') }}" alt="Bhangra Dance">
+    <div class="dance-description">
+        <h2>Bhangra - Punjab</h2>
+        <p>Bhangra, originally a harvest dance from Punjab, has gained global popularity for its energetic and exuberant movements. Dancers, clad in vibrant attire, perform to the powerful beats of the dhol (drum) and traditional Punjabi folk songs. The dance involves vigorous jumps, kicks, and arm movements, celebrating joy, hard work, and the prosperity of the harvest season.</p>
+<a href="https://youtu.be/vD-LFksC1Nc" class="video-link">Watch an Bhangra Performance</a>
+
+    </div>
+</section>
+
+<!-- Lavani Section -->
+<section id="lavani" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b14.jpg') }}" alt="Lavani Dance">
+    <div class="dance-description">
+        <h2>Lavani - Maharashtra</h2>
+        <p>Lavani is a traditional dance form combining song and dance, known for its dynamic rhythm and expressive movements. Often performed by women to the beats of the dholki drum, Lavani conveys social themes, romance, or devotion. The dance is known for its sensuality and captivating expressions, making it a popular performance during cultural events in Maharashtra.</p>
+<a href="https://youtu.be/DowhhfP11UU" class="video-link">Watch an Lavani Performance</a>
+
+    </div>
+</section>
+
+<!-- Karakattam Section -->
+<section id="karakattam" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b15.jpg') }}" alt="Karakattam Dance">
+    <div class="dance-description">
+        <h2>Karakattam - Tamil Nadu</h2>
+        <p>Karakattam is a folk dance dedicated to the rain goddess Mariamman, where dancers balance pots filled with water or adorned with flowers on their heads. The dance involves intricate footwork, swaying movements, and occasional acrobatics. Karakattam is accompanied by traditional music, showcasing Tamil Nadu's cultural heritage and devotion.</p>
+<a href="https://youtu.be/I7kuPoTsrFw" class="video-link">Watch an Karakattam Performance</a>
+
+    </div>
+</section>
+
+<!-- Rouf Section -->
+<section id="rouf" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b16.jpg') }}" alt="Rouf Dance">
+    <div class="dance-description">
+        <h2>Rouf - Jammu and Kashmir</h2>
+        <p>Rouf is a graceful dance performed by Kashmiri women, particularly during Eid and other festive occasions. Known for its slow and synchronized footwork, Rouf is set to soulful Kashmiri folk songs. The dance reflects elegance and celebrates the beauty of nature and life in the serene valleys of Kashmir.</p>
+<a href="https://youtu.be/enet0gL42u0" class="video-link">Watch an Rouf Performance</a>
+
+    </div>
+</section>
+
+<!-- Chhau Section -->
+<section id="chhau" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b17.jpg') }}" alt="Chhau Dance">
+    <div class="dance-description">
+        <h2>Chhau - West Bengal, Odisha, Jharkhand</h2>
+        <p>Chhau is a unique blend of martial arts, storytelling, and folk dance, often using elaborate masks. This vibrant dance form depicts tales from Hindu mythology, with performers showcasing powerful and expressive movements. The accompaniment of traditional instruments like the dhol and shehnai enhances its dramatic effect, making it a captivating cultural performance.</p>
+<a href="https://youtu.be/FbYoFGfhxDE" class="video-link">Watch an Chhau Performance</a>
+
+    </div>
+</section>
+
+<!-- Yakshagana Section -->
+<section id="yakshagana" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b18.jpg') }}" alt="Yakshagana Dance">
+    <div class="dance-description">
+        <h2>Yakshagana - Karnataka</h2>
+        <p>Yakshagana is a traditional dance-drama form combining dance, music, and dialogue to narrate stories from Hindu epics. Performed in vibrant costumes and elaborate makeup, Yakshagana integrates expressive gestures and energetic movements. It is a night-long performance, bringing mythological tales to life in an engaging and theatrical manner.</p>
+<a href="https://youtu.be/kWEfDsqYtyI" class="video-link">Watch an Yakshagana Performance</a>
+
+    </div>
+</section>
+
+<!-- Kalbelia Section -->
+<section id="kalbelia" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b19.jpg') }}" alt="Kalbelia Dance">
+    <div class="dance-description">
+        <h2>Kalbelia - Rajasthan</h2>
+        <p>Kalbelia is a lively dance performed by the Kalbelia community, traditionally snake charmers. The movements of the dancers mimic the sinuous motions of snakes, with performers dressed in black, embroidered outfits. Accompanied by the pungi and dholak, Kalbelia represents the nomadic lifestyle and rich cultural traditions of Rajasthan.</p>
+<a href="https://youtu.be/ig_y_OWvPjk" class="video-link">Watch an Kalbelia Performance</a>
+
+    </div>
+</section>
+
+<!-- Bamboo Dance Section -->
+<section id="bamboo-dance" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b20.jpg') }}" alt="Bamboo Dance">
+    <div class="dance-description">
+        <h2>Bamboo Dance (Cheraw) - Mizoram</h2>
+        <p>Cheraw, the bamboo dance of Mizoram, is a mesmerizing performance where dancers step rhythmically between bamboo sticks that are clapped together. The dance requires precision and agility, with performers showcasing their grace while navigating through the moving bamboo poles. Cheraw is often performed during festivals and celebrations, reflecting the cultural vibrancy of Mizoram.</p>
+<a href="https://youtu.be/uwCH_WEYFTo" class="video-link">Watch an Bamboo dance Performance</a>
+
+    </div>
+</section>
+
+<!-- Dollu Kunitha Section -->
+<section id="dollu-kunitha" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b21.jpg') }}" alt="Dollu Kunitha Dance">
+    <div class="dance-description">
+        <h2>Dollu Kunitha - Karnataka</h2>
+        <p>Dollu Kunitha is a drum-based folk dance performed by men in Karnataka. The dancers carry large drums tied around their waists and execute vigorous movements to powerful beats. This high-energy performance is often seen during temple festivals, symbolizing devotion and cultural pride.</p>
+<a href="https://youtu.be/AzWwHNaSIqA" class="video-link">Watch an Dollu kunitha Performance</a>
+
+    </div>
+</section>
+
+
+
+<!-- Koli Dance Section -->
+<section id="koli-dance" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b23.jpg') }}" alt="Koli Dance">
+    <div class="dance-description">
+        <h2>Koli Dance - Maharashtra</h2>
+        <p>Performed by the Koli fisherfolk of Maharashtra, this dance mimics their fishing activities and life by the sea. Dancers, dressed in colorful attire, portray the rhythmic rowing of boats and casting of nets, celebrating their livelihood and cultural identity.</p>
+<a href="https://youtu.be/VFHloZKq_1g" class="video-link">Watch an Koli Performance</a>
+
+    </div>
+</section>
+
+<!-- Sambalpuri Section -->
+<section id="sambalpuri" class="dance-section">
+    <img src="{{ url_for('static', filename='images/b24.jpg') }}" alt="Sambalpuri Dance">
+    <div class="dance-description">
+        <h2>Sambalpuri - Odisha</h2>
+        <p>Sambalpuri is a vibrant folk dance from western Odisha, characterized by energetic steps, swirling movements, and colorful costumes. Performed to the lively beats of traditional music, Sambalpuri celebrates the cultural heritage and festive spirit of the region.</p>
+<a href="https://youtu.be/XfMO10Td0fA" class="video-link">Watch an Sambalpuri Performance</a>
+
+    </div>
+</section>
+
+
+
+
+
+</body>
+</html>

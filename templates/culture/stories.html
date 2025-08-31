@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared Stories</title>
+        <style>
+        /* Global Styles */
+        body {
+            font-family: 'Playfair Display', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff9a8b, #ff6a88, #d96f9a);
+            background-size: 400% 400%;
+            animation: gradientBackground 10s ease infinite;
+            color: #fff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-10px);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #ff6a88;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .story-card {
+            background-color: #fff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .story-card h2 {
+            font-size: 1.8rem;
+            color: #ff6a88;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .story-card p {
+            font-size: 1rem;
+            color: #444;
+        }
+
+        .story-card .story-content {
+            font-size: 0.95rem;
+            color: #555;
+            margin-top: 10px;
+            line-height: 1.6;
+            max-height: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .story-card .story-content:hover {
+            max-height: none;
+            overflow: visible;
+        }
+
+        .btn {
+            font-size: 1rem;
+            padding: 10px 20px;
+            background-color: #ff6a88;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: inline-block;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #ff4776;
+        }
+
+        .delete-btn {
+            font-size: 1rem;
+            padding: 8px 15px;
+            background-color: #ff4c4c;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            margin-top: 10px;
+            display: inline-block;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background-color: #e03c3c;
+        }
+
+        /* Animations */
+        @keyframes gradientBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Community Stories</h1>
+
+        {% if stories %}
+            {% for story in stories %}
+                <div class="story-card">
+                    <h2>{{ story.title }}</h2>
+                    <p><strong>By:</strong> {{ story.name }}</p>
+                    <p class="story-content">{{ story.content }}</p>
+                    <form action="{{ url_for('delete_story', story_id=loop.index0) }}" method="post">
+                        <button class="delete-btn" type="submit">Delete</button>
+                    </form>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No stories shared yet. Be the first to share your story!</p>
+        {% endif %}
+
+        <a href="{{ url_for('share_your_story') }}" class="btn">Share Your Story</a>
+    </div>
+
+    <!-- Flash message handling with JavaScript -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <script>
+               window.onload = function() {
+    {% for category, message in messages %}
+        console.log("Category:", category); // Debugging: Check what category is passed
+        if (category == 'success') {
+            alert("{{ message }}");
+        }
+    {% endfor %}
+}
+            </script>
+        {% endif %}
+    {% endwith %}
+</body>
+</html>

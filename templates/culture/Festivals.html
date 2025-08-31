@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festivals of India</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #f4f4f4 25%, #ffe5b4 75%);
+            margin: 0;
+            padding: 0;
+            color: #333;
+            overflow-x: hidden;
+            animation: gradientBackground 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes gradientBackground {
+            0% { background-color: #ffebb3; }
+            100% { background-color: #ffc299; }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: #ff6347;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .header a:hover {
+            color: #ffe5b4;
+        }
+
+        .container {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #ffffff;
+            background: linear-gradient(120deg, #ff6347, #ffcc00);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 50px;
+            animation: bounce 1.5s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .festival-card {
+            background: linear-gradient(135deg, #fff6e5, #ffebe5);
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 900px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .festival-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .festival-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .festival-card:hover img {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .festival-details {
+            padding-left: 20px;
+            max-width: 600px;
+        }
+
+        .festival-title {
+            font-size: 1.8em;
+            color: #d1495b;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .festival-description {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .back-home-button {
+            background-color: #4caf50;
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-home-button:hover {
+            background-color: #45a049;
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header with Home Button -->
+    <div class="header">
+        <a href="{{ url_for('about') }}">Home</a>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h1>Festivals of India</h1>
+
+        <!-- Bhogi Festival Card -->
+        <div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a6.jpeg') }}" alt="Bhogi Festival">
+            <div class="festival-details">
+                <div class="festival-title">Bhogi (January)</div>
+                <div class="festival-description">
+                    Bhogi marks the beginning of the Makar Sankranti festival and is celebrated with fervor in southern states like Andhra Pradesh, Telangana, and Tamil Nadu. The day signifies renewal, symbolized by clearing out old or unwanted items and lighting bonfires, which represent the discarding of negativity. Homes are cleaned and decorated with vibrant rangoli patterns, and people pray for prosperity in the new year.
+
+In Maharashtra: Bhogi is celebrated with house cleaning and bonfires, along with exchanging traditional sweets and snacks made of sesame seeds and jaggery.
+In Karnataka: Families gather to burn old items and perform rituals that include offerings to the sun god, expressing gratitude for the good harvest.                </div>
+            </div>
+        </div>
+
+        <!-- Sankranti Festival Card -->
+        <div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a5.jpg') }}" alt="Sankranti Festival">
+            <div class="festival-details">
+                <div class="festival-title">Sankranti (January)</div>
+                <div class="festival-description">
+                    Makar Sankranti is celebrated nationwide as a harvest festival and holds different names and customs across regions. This day marks the sun’s transition into the Capricorn (Makara) zodiac sign, symbolizing the end of winter and the onset of longer days.
+
+In Gujarat and Rajasthan: Sankranti is celebrated as Uttarayan, a major kite-flying festival where the skies fill with colorful kites. People gather on rooftops, enjoy sweets made from sesame and jaggery, and celebrate the arrival of spring.
+In Punjab and Haryana: Known as Lohri, this day involves community bonfires, dancing to folk songs, and sharing traditional foods, especially with friends and neighbors.
+In Tamil Nadu: Known as Pongal, this celebration lasts for four days, where people boil rice with milk and jaggery as an offering to the sun god. Houses are decorated with fresh kolams (rangoli), and cows are worshiped.                </div>
+            </div>
+        </div>
+
+        <!-- Kanuma Festival Card -->
+        <div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a7.jpg') }}" alt="Kanuma Festival">
+            <div class="festival-details">
+                <div class="festival-title">Kanuma (January)</div>
+                <div class="festival-description">
+                    Kanuma is the third day of the Sankranti festival in Andhra Pradesh and Telangana, and it’s dedicated to cattle, which are vital to agricultural communities. Farmers honor and decorate their cows, buffaloes, and other livestock, symbolizing gratitude for their role in the harvest.
+
+In Maharashtra and Karnataka: Similar rituals are observed, with farmers decorating their cattle with turmeric, flowers, and paint.
+In Tamil Nadu: This day aligns with Mattu Pongal, where cattle are decorated and revered for their contribution to agriculture, and in some villages, traditional bull-taming sports like Jallikattu are organized.
+                </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a8.jpg') }}" alt="Maha Shivratri">
+            <div class="festival-details">
+                <div class="festival-title">Maha Shivratri(February)</div>
+                <div class="festival-description">
+                    Maha Shivaratri is one of India’s most sacred festivals, dedicated to Lord Shiva. Celebrated differently across states:
+
+Uttarakhand & Uttar Pradesh: Devotees visit revered temples like Kashi Vishwanath in Varanasi and Kedarnath, where long queues form to offer bilva leaves, milk, and prayers. All-night vigils are observed, and hymns and prayers are chanted in Shiva’s honor.
+Maharashtra & Gujarat: People observe fasts and night vigils, attending special kirtans (spiritual gatherings) at local temples.
+Tamil Nadu: At temples like the Meenakshi Temple in Madurai, devotees chant mantras and perform special pujas throughout the night. In Coimbatore, the Isha Foundation organizes a large-scale event with traditional music and dances, centered around a massive Shiva statue.
+Karnataka: Large gatherings take place at the Murudeshwara Temple, where devotees offer prayers and participate in spiritual activities.                </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a10.jpg') }}" alt="Ugadi">
+            <div class="festival-details">
+                <div class="festival-title">Ugadi(March)</div>
+                <div class="festival-description">Ugadi marks the New Year for people in Andhra Pradesh, Telangana, and Karnataka, with each state adding its unique touch to the festivities.
+
+Andhra Pradesh & Telangana: People clean their homes, wear new clothes, and decorate their entrances with mango leaves. The traditional dish Ugadi Pachadi is made from tamarind, jaggery, neem flowers, salt, and mango, symbolizing the different emotions of life.
+Karnataka: Known as Yugadi here, people begin the day by visiting temples and preparing dishes like holige (sweet stuffed flatbread) and obattu. Homes are decorated with rangoli, and people listen to panchanga (astrological predictions for the year).
+Maharashtra: Ugadi is celebrated as Gudi Padwa, where a gudi (decorative cloth-topped stick) is hoisted outside homes, symbolizing good fortune and victory.
+                                    </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a9.jpg') }}" alt="Sri Ram Navami">
+            <div class="festival-details">
+                <div class="festival-title">Sri Ram Navami(March)</div>
+                <div class="festival-description">Sri Rama Navami celebrates the birth of Lord Rama, observed with great devotion across India.
+
+Uttar Pradesh: In Ayodhya, believed to be Rama’s birthplace, thousands gather for processions, re-enactments of the Ramayana, and bathing rituals in the Sarayu River.
+Andhra Pradesh & Tamil Nadu: Temples perform Sita-Rama Kalyanam, symbolizing the divine wedding of Rama and Sita. Devotees recite the Ramayana, and special prasad (sacred food) is distributed.
+Maharashtra: Families read the Ramayana at home, and devotees visit temples to offer flowers and sweets.                                    </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a11.jpg') }}" alt="Mahavir Jayanti (April)">
+            <div class="festival-details">
+                <div class="festival-title">Mahavir Jayanti (April)</div>
+                <div class="festival-description">The birthday of Lord Mahavir, a significant day for the Jain community, is celebrated with fasting, processions, and prayer.
+
+Rajasthan & Gujarat: Large processions display Lord Mahavir’s statue, and devotees emphasize teachings of non-violence and compassion. Devotees perform acts of charity and meditation.
+Delhi & Madhya Pradesh: Jain temples see special prayers and rituals, and in some areas, processions with music and dances are held. Devotees gather at famous temples like the Lal Mandir in Delhi and those in Palitana.                                  </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a12.jpg') }}" alt="Good Friday (April)">
+            <div class="festival-details">
+                <div class="festival-title">Good Friday (April)</div>
+                <div class="festival-description">Good Friday is observed by Christians in remembrance of the crucifixion of Jesus Christ.
+
+Kerala & Goa: Christians attend solemn church services, reflecting on Christ’s sacrifices. Goa has processions reenacting the Passion of Christ, while in Kerala, some observe fasting.
+Tamil Nadu & Maharashtra: Devotees participate in prayer meetings, and hymns are sung in memory of Jesus’s suffering. Some people fast or practice silent reflections.                                 </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a13.jpg') }}" alt="Buddha Purnima (May)">
+            <div class="festival-details">
+                <div class="festival-title">Buddha Purnima (May)</div>
+                <div class="festival-description">This day commemorates the birth, enlightenment, and death of Lord Buddha, celebrated mainly in states with Buddhist populations.
+
+Bihar (Bodh Gaya): Pilgrims from around the world visit Bodh Gaya, the site of Buddha’s enlightenment, for meditation, prayer, and offerings of flowers and incense.
+Maharashtra: People gather at Buddhist shrines like Chaityabhoomi in Mumbai. Talks on Buddha’s teachings are held, and devotees meditate and participate in charity.
+Himachal Pradesh (Dharamshala): Special ceremonies are held, and followers observe silence, focusing on Buddha’s teachings of compassion and peace.                                 </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a14.jpg') }}" alt="Rath Yatra (July)">
+            <div class="festival-details">
+                <div class="festival-title">Rath Yatra (July)</div>
+                <div class="festival-description">The annual chariot festival dedicated to Lord Jagannath, celebrated in Odisha but also observed in other parts of India.
+
+Odisha (Puri): The grand Rath Yatra in Puri is one of the most famous, with massive chariots carrying the deities Jagannath, Balabhadra, and Subhadra pulled by thousands of devotees.
+West Bengal & Gujarat: Jagannath temples hold their own Rath Yatras, where smaller chariots are pulled through the streets.
+Telangana & Andhra Pradesh: In Hyderabad, the Rath Yatra is celebrated with singing, dancing, and a vibrant procession.                                </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a15.jpg') }}" alt="Varalakshmi Vratam(August)">
+            <div class="festival-details">
+                <div class="festival-title">Varalakshmi Vratam(August)</div>
+                <div class="festival-description">Varalakshmi Vratam is a significant festival dedicated to Goddess Lakshmi, who symbolizes prosperity, wealth, and well-being. It is especially popular among married women in South India.
+
+Andhra Pradesh and Telangana: Women observe fasting, decorate their homes, and set up a sacred pot representing the goddess. The pot is adorned with flowers, jewelry, and coins as a symbol of Lakshmi, and a special puja is performed. Devotees sing hymns, offer traditional foods, and pray for prosperity and family well-being. Many women exchange thamboolam (auspicious items like betel leaves, betel nuts, and bangles) with friends and neighbors.
+
+Tamil Nadu: Similar rituals are observed, where women pray for the prosperity and health of their families. Women prepare special dishes such as sweets and offer them to the goddess. They also decorate the entrances of their homes with intricate kolam (rangoli) designs, adding to the festive atmosphere.
+
+Karnataka: Married women perform the Varalakshmi puja with devotion, singing songs that praise Lakshmi and invite her blessings. Special sweets like obattu and laddu are prepared and offered to the goddess. In some places, community gatherings are organized, where women participate in group rituals and exchange gifts.                                </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a16.jpg') }}" alt="Ganesh Chaturthi(August)">
+            <div class="festival-details">
+                <div class="festival-title">Ganesh Chaturthi(August)</div>
+                <div class="festival-description">Ganesh Chaturthi, also known as Vinayaka Chavithi, celebrates the birth of Lord Ganesha, the remover of obstacles and the god of wisdom and prosperity.
+
+Maharashtra: Ganesh Chaturthi is celebrated with grand enthusiasm. Public pandals (temporary stages) are set up across cities, especially in Mumbai and Pune, where large Ganesha idols are installed and worshipped for ten days. Devotees perform aarti (ritual of worship with lights) daily, accompanied by singing and drumming. On the final day, the idols are immersed in water, symbolizing Ganesha’s return to Mount Kailash.
+
+Goa: Families set up Ganesha idols at home, decorate their homes with flowers, and perform daily rituals. In Goa, clay idols are popular as they dissolve easily in water. Devotees prepare sweets like modaks and neuris and invite friends and family to join in the celebrations.
+
+Karnataka: In Bengaluru and other parts of Karnataka, Ganesha idols are placed in homes and public spaces, and elaborate pujas are conducted. Special dishes like kayi kadabu (a type of sweet dumpling) are prepared as offerings to Ganesha. Community celebrations with music, dance, and devotion are common, and after the festival, idols are immersed in water bodies.
+
+Tamil Nadu: Known as Vinayaka Chaturthi, families bring Ganesha idols home, where they perform pujas and offer traditional dishes like kozhukattai (steamed rice dumplings filled with coconut and jaggery). Community gatherings and idol immersions also take place in larger towns and cities.
+
+                                </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a17.jpg') }}" alt="Dussehra (Vijayadashami)">
+            <div class="festival-details">
+                <div class="festival-title">Dussehra (Vijayadashami)</div>
+                <div class="festival-description">Dussehra, or Vijayadashami, marks the victory of good over evil, symbolized by the triumph of Lord Rama over the demon king Ravana.
+
+West Bengal: Celebrated as Durga Puja, Dussehra is the climax of this grand festival, where the goddess Durga is worshipped for five days before being immersed in water on the tenth day. Elaborate pandals are set up, showcasing stunning idols of Durga, and people participate in cultural performances, dancing, and singing. The immersion processions are lively, and the festival is marked by community gatherings and feasts.
+
+Mysuru, Karnataka: Dussehra in Mysuru is a grand affair known as the Mysore Dasara. The Mysore Palace is illuminated, and a royal procession takes place on Vijayadashami, featuring the idol of goddess Chamundeshwari on a golden palanquin. This festival draws tourists from around the world and includes cultural performances, exhibitions, and a grand parade with decorated elephants.
+
+Delhi and North India: Dussehra is celebrated by staging the Ram Leela, a dramatic retelling of the Ramayana, in open-air theaters across towns and cities. On Vijayadashami, effigies of Ravana, Meghnad, and Kumbhakarna are burned in large fields, symbolizing the destruction of evil. The festival ends with fireworks, music, and dance, celebrating Rama’s victory.
+
+Tamil Nadu: Known as Ayudha Puja, tools and instruments used in daily life are cleaned and decorated on Dussehra as a mark of respect. People place books, musical instruments, and tools in front of idols and perform prayers. In the southern districts, people also observe the Kolu tradition, setting up a display of dolls in homes.     </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a18.jpg') }}" alt="Atla Taddi">
+            <div class="festival-details">
+                <div class="festival-title">Atla Taddi</div>
+                <div class="festival-description">Atla Taddi is a unique festival celebrated primarily by young girls and married women in Andhra Pradesh. It is similar to Karva Chauth, with fasting and rituals focused on marital harmony and the health of future spouses.
+                                </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a19.jpg') }}" alt="Diwali">
+            <div class="festival-details">
+                <div class="festival-title">Diwali</div>
+                <div class="festival-description">Diwali, also known as Deepavali, is one of the most significant and widely celebrated festivals in India. Known as the Festival of Lights, Diwali symbolizes the triumph of light over darkness, knowledge over ignorance, and good over evil. It typically falls between October and November, depending on the lunar calendar.
+
+Significance:
+
+Hindu Tradition: Diwali commemorates several historical and mythological events. In North India, it marks Lord Rama's return to Ayodhya after defeating the demon king Ravana, as narrated in the epic Ramayana. In South India, it is associated with Lord Krishna defeating the demon Narakasura. Additionally, Diwali honors the goddess Lakshmi, the deity of wealth and prosperity.
+Jain Tradition: For Jains, Diwali marks the nirvana (liberation) of Lord Mahavira, the 24th Tirthankara.
+Sikh Tradition: Sikhs celebrate Diwali as Bandi Chhor Divas, commemorating the release of Guru Hargobind Ji from imprisonment.                                </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a20.jpg') }}" alt="Gudi Padwa (April)">
+            <div class="festival-details">
+                <div class="festival-title">Gudi Padwa (April)</div>
+                <div class="festival-description">Celebrated widely in Maharashtra, Gudi Padwa marks the beginning of the Maharashtrian New Year and the arrival of spring, symbolizing prosperity and new beginnings. Families decorate their homes with colorful rangoli designs and hang flower garlands. A central part of the festival is the raising of a Gudi—a decorated pole with a cloth, a garland, and a pot—outside homes, symbolizing victory and good fortune. Traditional foods like Puran Poli, a sweet flatbread, and Shrikhand, a sweet yogurt dish, are prepared and shared with family members, enhancing the festive spirit.                               </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a21.jpg') }}" alt="Baisakhi (April)">
+            <div class="festival-details">
+                <div class="festival-title">Baisakhi (April)</div>
+                <div class="festival-description">In Punjab, Baisakhi marks both the harvest season and a significant religious event for Sikhs, as it commemorates the founding of the Khalsa by Guru Gobind Singh. Farmers celebrate the season’s prosperity with vibrant dances like Bhangra and Gidda. Sikh families visit Gurdwaras to offer prayers and partake in community feasts. The day is filled with music, traditional foods, and joyful gatherings, reinforcing community bonds and gratitude for the harvest.                             </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a22.jpg') }}" alt="Vishu (April)">
+            <div class="festival-details">
+                <div class="festival-title">Vishu (April)</div>
+                <div class="festival-description"> Vishu, celebrated in Kerala, heralds the Malayali New Year and is a time of fresh starts. On this day, families set up a Vishu Kani, a special arrangement of auspicious items such as flowers, fruits, and coins, meant to be the first sight upon waking. Oil lamps are lit to enhance the ambiance, and traditional dishes like Vishu Kanji, a rice porridge, and Veppampoorasam, a neem flower dish, are enjoyed. Families gather to pray, seeking blessings and prosperity for the year ahead.                          </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a23.jpg') }}" alt="Nag Panchami (August)">
+            <div class="festival-details">
+                <div class="festival-title">Nag Panchami (August)</div>
+                <div class="festival-description"> Nag Panchami is celebrated across India to honor the serpent gods, or Nagas, believed to be protectors of water sources and harvests. On this day, devotees visit temples dedicated to snake deities and offer milk, flowers, and sweets, seeking protection from snake bites and blessings of prosperity. The festival is especially prominent in rural areas, where people perform rituals and tell stories of snake deities, symbolizing respect for nature’s creatures.                         </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a25.jpg') }}" alt="Janmashtami (August)">
+            <div class="festival-details">
+                <div class="festival-title">Janmashtami (August)</div>
+                <div class="festival-description"> Janmashtami celebrates the birth of Lord Krishna, one of Hinduism’s most beloved deities, known for his wisdom, bravery, and playfulness. Devotees observe the festival with midnight celebrations, reenacting Krishna’s birth and childhood feats. Many communities organize Dahi Handi competitions, where teams form human pyramids to break a pot of curd, emulating Krishna’s mischievous love for butter. The festivities are marked by song, dance, and devotion, with vibrant decorations and special sweets prepared for the occasion.                     </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a24.jpg') }}" alt="Raksha Bandhan (August)">
+            <div class="festival-details">
+                <div class="festival-title">Raksha Bandhan (August)</div>
+                <div class="festival-description"> Raksha Bandhan is a unique celebration of the bond between brothers and sisters. On this day, sisters tie a sacred thread, or rakhi, on their brothers’ wrists, symbolizing protection and love, while brothers pledge to support and protect their sisters. The day is marked with the exchange of sweets and gifts, strengthening family bonds and reaffirming relationships. Raksha Bandhan embodies the spirit of sibling love and unity.                         </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a26.jpg') }}" alt="Onam (August-September)">
+            <div class="festival-details">
+                <div class="festival-title">Onam (August-September)</div>
+                <div class="festival-description">Onam is a grand harvest festival celebrated in Kerala, marking the return of the legendary King Mahabali. Known for its vibrant cultural activities, Onam includes traditional dance performances like Kathakali and Pulikali (tiger dance), intricate floral rangolis called pookalam, and a grand feast known as Onam Sadhya, consisting of various vegetarian dishes. The Vallamkali (snake boat race) is a major attraction, showcasing Kerala’s rich cultural heritage and community spirit.                       </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a27.jpg') }}" alt="Chhath Puja (November)">
+            <div class="festival-details">
+                <div class="festival-title">Chhath Puja (November)</div>
+                <div class="festival-description">Chhath Puja, primarily celebrated in Bihar and Uttar Pradesh, is a unique festival dedicated to the Sun God, Surya, and his wife, Usha. Devotees observe a rigorous four-day fasting ritual, offering prayers and performing ceremonies on riverbanks during sunrise and sunset. The festival reflects the gratitude of people toward nature and promotes harmony with natural elements, symbolizing purity, self-discipline, and devotion.              </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a28.jpg') }}" alt="Christmas (December)">
+            <div class="festival-details">
+                <div class="festival-title">Christmas (December)</div>
+                <div class="festival-description">Celebrated by Christians across India, Christmas commemorates the birth of Jesus Christ, symbolizing hope and goodwill. Homes and churches are adorned with lights, decorations, and nativity scenes. Midnight Mass services, carols, and feasts bring people together to celebrate the holiday spirit. Traditional Christmas sweets like plum cake and cookies are shared, and gifts are exchanged. Christmas spreads joy, compassion, and love within communities across the country.              </div>
+            </div>
+        </div>
+<div class="festival-card">
+            <img src="{{ url_for('static', filename='images/a29.jpg') }}" alt="Ramzan (Ramadan)">
+            <div class="festival-details">
+                <div class="festival-title">Ramzan (Ramadan)</div>
+                <div class="festival-description">Ramadan, known as Ramzan in India, is the holiest month in the Islamic calendar, marked by fasting, prayer, and acts of charity. Observed by Muslims worldwide, Ramadan commemorates the first revelation of the Quran to Prophet Muhammad. During this month, Muslims fast from dawn until sunset, abstaining from food, drink, and other physical needs, focusing on self-discipline, spiritual growth, and compassion for others.
+
+The fast begins each day with a pre-dawn meal called Suhoor, and ends at sunset with Iftar, the meal to break the fast, often featuring dates, fruits, and various traditional dishes. Mosques host extended evening prayers, known as Taraweeh, where portions of the Quran are recited each night, culminating in a complete recitation by the end of the month.              </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>

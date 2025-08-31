@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music of India: A Symphony of Diversity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Playfair Display', sans-serif;
+            background: #f3f1ef;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2a9d8f, #264653);
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            margin: 0;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin: 10px 0 0;
+            color: #e9c46a;
+        }
+
+        .hero-section {
+    <img src="{{ url_for('static', filename='images/e1.jpg') }}">
+    height: 400px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column; /* Stacks the image and text vertically */
+    color: white;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hero-section img.hero-image {
+    width: 150px;
+    height: auto;
+    border-radius: 50%; /* Makes the image circular */
+    margin-bottom: 20px; /* Adds spacing between the image and the text */
+    border: 4px solid rgba(255, 255, 255, 0.8); /* Optional border for emphasis */
+}
+.hero-section h2 {
+    font-size: 2.5em;
+    font-weight: bold;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+}
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 0;
+        }
+
+        .section {
+            margin: 40px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2em;
+            color: #e76f51;
+            margin-bottom: 20px;
+        }
+
+        .section-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f4a261, #e76f51);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .card img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 1em;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #264653;
+            color: white;
+            padding: 20px 10px;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+/* Back Button Styles */
+.back-btn {
+    position: absolute;
+    top: 20px; /* Distance from the top */
+    left: 20px; /* Distance from the left */
+    font-size: 1.2rem;
+    color: #fff;
+    background-color: #ff6a88; /* Button color */
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #ff4776; /* Hover color */
+}
+
+    </style>
+</head>
+<body>
+<!-- Header with Home Button -->
+    <div class="back-btn">
+        <a href="{{ url_for('about') }}">Home</a>
+    </div>
+
+    <header>
+        <h1>Music of India</h1>
+        <p>A Symphony of Diversity</p>
+    </header>
+
+    <div class="hero-section">
+        <h2>Discover the Rhythm of India</h2>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2>Classical Music</h2>
+            <div class="section-content">
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/d1.jpg') }}" >                    <h3>Hindustani Music</h3>
+                    <p>Explore the melodic world of North Indian classical music, defined by its raga and tala system.
+Origins and Development:
+Hindustani classical music evolved around the 13th century, blending Vedic chants, local folk styles, and Persian influences introduced during the Delhi Sultanate and Mughal Empire. Central to this tradition is the concept of raga (melodic framework) and tala (rhythmic cycle).
+
+Characteristics:
+Emphasis is placed on improvisation and the emotional exploration of a raga. Performances are marked by an alap (slow introduction), jor (steady rhythm development), and jhala (fast-paced conclusion). Vocal forms like khayal, thumri, dhrupad, and tappa are widely practiced.
+
+Instruments:
+The sitar (stringed instrument), tabla (percussion), sarod (fretless lute), and bansuri (flute) are iconic instruments. Legendary musicians like Ravi Shankar and Zakir Hussain have brought Hindustani music global recognition.</p>
+                </div>
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/d2.jpg') }}" >                    <h3>Carnatic Music</h3>
+                    <p>Rooted in devotion, Carnatic music from South India is known for its structured compositions.Origins and Development:
+Rooted in ancient Tamil and Sanskrit traditions, Carnatic music has a strong devotional essence, often based on the compositions of saint-poets like Tyagaraja, Muthuswami Dikshitar, and Syama Sastri. Unlike Hindustani music, Carnatic compositions are pre-composed and focus on bhakti (devotion).
+
+Characteristics:
+Compositions are built around kriti (structured songs), with elaborate improvisations in sections like alapana, niraval, and kalpana swaras. It features intricate rhythm patterns (talas) and precise note execution.
+
+Instruments:
+The veena (plucked lute), mridangam (double-headed drum), violin, and flute are prominent. Carnatic vocalists like M. S. Subbulakshmi and instrumentalists like L. Subramaniam have elevated its stature.
+
+
+</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Folk Music</h2>
+            <div class="section-content">
+                <div class="card">
+                    <img src="{{ url_for('static', filename='images/d3.jpg') }}" >
+                    <h3>Bihu</h3>
+                    <p>Vibrant folk songs of Assam, performed during spring festivals with the dhol and pepa.Associated with the Assamese Bihu festival, this high-energy music celebrates spring and fertility. It is performed with instruments like the dhol (drum), pepa (horn), and gagana (bamboo instrument).</p>
+                </div>
+                <div class="card">
+                                        <h3>Lavani</h3>
+                    <p>Sensuous music from Maharashtra that combines song and dance with theatrical flair.A combination of song and dance, Lavani is performed to the beats of the dholki drum. Known for its fast-paced rhythm and sensuous lyrics, it is a significant part of Marathi theater and cinema.
+
+</p>
+                </div>
+                <div class="card">
+                    
+                    <h3>Baul Songs</h3>
+                    <p>Mystical folk songs from Bengal that delve into themes of spirituality and humanity.The Baul tradition is rooted in mysticism and spiritual exploration. Baul singers, dressed in saffron robes, use simple instruments like the ektara (single-stringed lute) and sing about love, humanity, and God.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Devotional Music</h2>
+            <p>Bhajans, qawwalis, and kirtans transcend regions, connecting the mortal and the divine through music.Bhajans:
+Typically sung in temples or spiritual gatherings, bhajans are lyrical hymns dedicated to deities like Krishna, Rama, or Shiva. Often composed in Hindi or regional languages, they are accompanied by instruments like the harmonium and tabla.
+
+Qawwalis:
+Originating in Sufi shrines, qawwalis are spiritual songs sung in Urdu or Persian, focusing on divine love and mysticism. Famous qawwals like Nusrat Fateh Ali Khan and the Sabri Brothers popularized this genre worldwide.
+
+Kirtans:
+Sung in Sikhism and Vaishnavism, kirtans involve group singing accompanied by instruments like the tabla, dholak, and manjira. They aim to evoke collective devotion and spiritual joy.
+
+</p>
+        </div>
+
+        <div class="section">
+            <h2>Bollywood & Contemporary</h2>
+            <p>From classical fusion to global beats, Bollywood music continues to define India’s modern soundscapes.Bollywood Music:
+The music of India’s film industry has shaped the nation’s popular culture. From melodious playback singing of legends like Lata Mangeshkar to contemporary beats of A. R. Rahman, Bollywood music blends genres like classical, folk, jazz, rock, and electronic.
+
+Indie and Fusion Genres:
+In recent decades, Indian artists have explored independent music and fusion genres, combining Indian classical elements with Western styles. Bands like Indian Ocean and artists like Anoushka Shankar have garnered global acclaim.
+
+</p>
+        </div>
+    </div>
+
+    </body>
+</html>

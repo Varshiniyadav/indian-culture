@@ -1,0 +1,67 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    color: #ffffff;
+}
+
+.home-container {
+    background-size: cover;
+    background-position: center;
+    transition: background-image 1s ease-in-out;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.quote-container p {
+    font-size: 2em;
+    color: #ffdd99;
+    text-shadow: 2px 2px 8px #333;
+    animation: fadeInOut 8s infinite;
+}
+
+.explore-button {
+    padding: 1em 2em;
+    font-size: 1.5em;
+    color: #fff;
+    background-color: #ff5733;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.explore-button:hover {
+    background-color: #e74c3c;
+}
+
+.about-page, .culture-page {
+    background: url('../images/about_bg.jpg') no-repeat center center;
+    background-size: cover;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+}
+
+.tabs a {
+    display: inline-block;
+    margin: 0.5em;
+    padding: 1em;
+    color: #ffd700;
+    background-color: #333;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+.tabs a:hover {
+    background-color: #555;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}

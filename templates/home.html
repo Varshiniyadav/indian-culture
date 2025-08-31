@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibrance India</title>
+    <!-- Google Fonts for Garamond font -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Main container styling */
+        .home-container {
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            font-family: 'Playfair Display', serif;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Video background styling */
+        .background-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        /* Title styling */
+        .title {
+            font-size: 4em;
+            font-weight: bold;
+            margin: 0 auto;
+            animation: colorChange 5s infinite alternate;
+            text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes colorChange {
+            0% { color: #ff5722; }
+            50% { color: #fbc02d; }
+            100% { color: #388e3c; }
+        }
+
+        /* Quote styling */
+        #quote {
+            font-size: 2em;
+            max-width: 80%;
+            margin: 20px auto;
+            color: #4a90e2;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeScale 10s infinite, colorShift 5s infinite;
+            transform-origin: center;
+            display: inline-block;
+        }
+
+        /* Color shifting animation for quotes */
+        @keyframes colorShift {
+            0% { color: #4a90e2; }
+            33% { color: #ff6f61; }
+            66% { color: #50c878; }
+            100% { color: #4a90e2; }
+        }
+
+        /* Fade-in/scale animation */
+        @keyframes fadeScale {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            10%, 90% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Button container styling */
+        .button-container {
+            position: absolute;
+            bottom: 30px; /* Position the button 30px above the bottom */
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Button styling */
+        .explore-button {
+            padding: 15px 40px;
+            font-size: 20px;
+            color: #fff;
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            border: none;
+            cursor: pointer;
+            border-radius: 30px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .explore-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="home-container">
+        <video class="background-video" autoplay loop muted>
+            <source src="static/v1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div>
+            <div class="title">Vibrance Of India</div>
+            <p id="quote"></p>
+        </div>
+        <div class="button-container">
+            <button class="explore-button" onclick="window.location.href='/about'">Explore Now</button>
+        </div>
+    </div>
+
+    <script>
+        const quotes = [
+            "Celebrate the diversity of India, a nation of vibrant colors and cultures.",
+            "Unity in diversity: India is the land of endless possibilities.",
+            "The spirit of India lies in the harmony and joy of its people.",
+            "Experience the timeless heritage and vibrant future of India.",
+            "India, a symphony of unity, culture, and celebration."
+        ];
+
+        let quoteIndex = 0;
+
+        function rotateQuotes() {
+            const quoteElement = document.getElementById("quote");
+            quoteElement.style.opacity = 0;
+            setTimeout(() => {
+                quoteElement.textContent = quotes[quoteIndex];
+                quoteElement.style.opacity = 1;
+                quoteIndex = (quoteIndex + 1) % quotes.length;
+            }, 500);
+        }
+
+        setInterval(rotateQuotes, 5000);
+
+        // Initialize the first quote
+        rotateQuotes();
+    </script>
+</body>
+</html>

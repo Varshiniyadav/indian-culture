@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Literature and Philosophy</title>
+    <style>
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #2a9d8f;
+            color: white;
+            text-align: center;
+            padding: 1.5em 0;
+        }
+
+        header h1 {
+            font-size: 3em;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            padding: 2em;
+        }
+
+        .section {
+            background-color: white;
+            padding: 1.5em;
+            margin-bottom: 1.5em;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            font-size: 2.5em;
+            color: #264653;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .section h2:hover {
+            color: #e76f51;
+        }
+
+        .content {
+            display: none;
+            padding-top: 1em;
+        }
+
+        .image-container {
+    margin: 1.5em 0;
+    display: flex; /* Use flexbox for side-by-side alignment */
+    justify-content: space-between; /* Add space between the images */
+    align-items: center; /* Vertically center the images */
+}
+
+.image-container img {
+    width: 48%; /* Adjust the width to take up almost half of the container */
+    max-width: 600px;
+    border-radius: 8px;
+}
+
+        .button {
+            background-color: #264653;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+        }
+
+        .button:hover {
+            background-color: #2a9d8f;
+        }
+
+        .footer {
+            background-color: #264653;
+            color: white;
+            text-align: center;
+            padding: 1em 0;
+            margin-top: 2em;
+        }
+.back-btn {
+    position: absolute;
+    top: 20px; /* Distance from the top */
+    left: 20px; /* Distance from the left */
+    font-size: 1.2rem;
+    color: #fff;
+    background-color: #ff6a88; /* Button color */
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #ff4776; /* Hover color */
+}
+
+    </style>
+</head>
+<body>
+<div class="back-btn">
+        <a href="{{ url_for('about') }}">Home</a>
+    </div>
+
+    <header>
+        <h1>Indian Literature and Philosophy</h1>
+    </header>
+
+    <div class="container">
+        <!-- Indian Literature Section -->
+        <div class="section">
+            <h2 onclick="toggleContent('literature')">Indian Literature</h2>
+            <div class="content" id="literature">
+                <p>Indian literature is written in numerous languages, each reflecting the rich regional cultures and philosophical traditions of its speakers. Some of the prominent languages in which Indian literature is written include:</p>
+                <ul>
+                    <li><strong>Sanskrit</strong>: The ancient language of many of the foundational texts of Indian philosophy, including the Vedas, Upanishads, and the epics like the Mahabharata and Ramayana.</li>
+                    <li><strong>Tamil</strong>: One of the oldest Dravidian languages, with classical literature that includes the Sangam poetry and works like the Thirukkural.</li>
+                    <li><strong>Hindi</strong>: The most widely spoken language in India, with a rich tradition of modern literature, including works by authors like Premchand, Harivansh Rai Bachchan, and others.</li>
+                    <li><strong>Bengali</strong>: Known for its poetic and literary contributions, including works by Rabindranath Tagore, who won the Nobel Prize in Literature.</li>
+                    <li><strong>Urdu</strong>: A language with a rich literary heritage, especially in poetry, with notable poets like Mirza Ghalib and Allama Iqbal.</li>
+                    <li><strong>Punjabi</strong>: Language of the Sikh community, with an extensive literary tradition, including the writings of poets like Guru Nanak and Amrita Pritam.</li>
+                    <li><strong>Malayalam</strong>: The language of Kerala, with classical and modern literature that includes works by renowned writers like Vaikom Muhammad Basheer.</li>
+                    <li><strong>Kannada</strong>: The language of Karnataka, with a rich literary tradition, including works by authors like Kuvempu and R.K. Narayan.</li>
+                </ul>
+                <p>The diversity of Indian languages reflects the complex cultural and philosophical traditions across the country, with each language offering unique insights into Indian thought and society.</p>
+
+                <h3>Ancient Indian Literature</h3>
+                <p>The earliest examples of Indian literature were composed in Sanskrit, with important works such as the <strong>Vedas</strong> and the <strong>Upanishads</strong>. These texts form the foundation of Hindu philosophy and spirituality.</p>
+                <ul>
+                    <li><strong>The Vedas</strong>: The oldest sacred texts of India, consisting of hymns, prayers, and philosophical teachings.</li>
+                    <li><strong>The Upanishads</strong>: Philosophical treatises that explore deep metaphysical concepts like the nature of reality and the soul.</li>
+                    <li><strong>The Epics:</strong> The <em>Mahabharata</em> and the <em>Ramayana</em> are two of the most important works of Indian literature, combining mythology, history, and moral teachings. The <em>Mahabharata</em> includes the <em>Bhagavad Gita</em>, a dialogue on the philosophy of life, duty, and righteousness.</li>
+                </ul>
+
+                <h3>Medieval and Modern Indian Literature</h3>
+                <p>In the medieval period, Bhakti poetry, focusing on devotion and spirituality, gained prominence in regional languages. Poets like Kabir, Mirabai, and Tulsidas composed works expressing deep religious sentiments.</p>
+                <p>Modern Indian literature emerged during the colonial period, marked by the fusion of traditional literature with Western literary forms. Prominent writers like Rabindranath Tagore (Nobel laureate), R. K. Narayan, and Mulk Raj Anand addressed social issues, national identity, and modern life.</p>
+
+                <!-- Image Placeholder -->
+                <div class="image-container">
+                    <img src="{{ url_for('static', filename='images/c11.jpg') }}" >
+
+                    <img src="{{ url_for('static', filename='images/c12.jpg') }}" >
+
+                </div>
+            </div>
+        </div>
+        <!-- Indian Philosophy Section -->
+        <div class="section">
+            <h2 onclick="toggleContent('philosophy')">Indian Philosophy</h2>
+            <div class="content" id="philosophy">
+                <p><strong>Indian philosophy</strong> is one of the oldest systems of thought in the world. It has a deep connection with religious and spiritual practices, offering rich insights into the nature of reality, the self, and the cosmos. Indian philosophy encompasses a variety of schools and traditions, which can be divided into two broad categories: Orthodox (Darshanas) and Heterodox (Nastika) systems.</p>
+
+                <h3>Orthodox Schools (Astika)</h3>
+                <p>These schools accept the authority of the Vedas and are considered orthodox within the Hindu tradition. Some of the prominent orthodox schools include:</p>
+                <ul>
+                    <li><strong>Vedanta</strong>: Focuses on the ultimate reality, Brahman, and the relationship between Brahman (the unchanging, ultimate reality) and Atman (the individual soul). Advaita Vedanta, popularized by Adi Shankaracharya, advocates the idea of non-duality, where the soul and ultimate reality are one.</li>
+                    <li><strong>Sankhya</strong>: One of the oldest systems of philosophy, it classifies reality into two fundamental elements: Purusha (consciousness) and Prakriti (matter).</li>
+                    <li><strong>Yoga</strong>: Based on Patanjali's Yoga Sutras, this school emphasizes meditation, self-discipline, and achieving spiritual liberation (moksha).</li>
+                    <li><strong>Nyaya</strong>: A school focused on logic and epistemology, studying the methods of obtaining valid knowledge and reasoning.</li>
+                    <li><strong>Vaisheshika</strong>: Concerned with categorizing reality into different substances, qualities, and actions, and understanding the nature of the physical world.</li>
+                </ul>
+
+                <h3>Heterodox Schools (Nastika)</h3>
+                <p>These schools do not accept the authority of the Vedas and challenge the central tenets of orthodox Hindu philosophy. Some key heterodox schools include:</p>
+                <ul>
+                    <li><strong>Buddhism</strong>: Founded by Siddhartha Gautama (Buddha), it teaches the path to end suffering (dukkha) through the Four Noble Truths and the Eightfold Path. The concept of Nirvana (liberation) is central to Buddhist philosophy.</li>
+                    <li><strong>Jainism</strong>: Founded by Mahavira, Jainism emphasizes the importance of Ahimsa (non-violence), self-discipline, and renunciation as the path to liberation.</li>
+                    <li><strong>Cārvāka</strong>: A materialist school of philosophy that rejects the supernatural and focuses on knowledge gained through direct sensory experience.</li>
+                </ul>
+
+                <h3>Key Concepts in Indian Philosophy</h3>
+                <ul>
+                    <li><strong>Moksha</strong>: Liberation from the cycle of birth, death, and rebirth, achieved through self-realization and meditation.</li>
+                    <li><strong>Karma</strong>: The law of cause and effect, where good actions lead to positive results and bad actions lead to suffering.</li>
+                    <li><strong>Dharma</strong>: The moral law or duty that governs individual behavior, based on one’s position in society and stage of life.</li>
+                    <li><strong>Atman and Brahman</strong>: The individual soul (Atman) and the universal consciousness (Brahman) are interconnected in Hindu philosophy. Realizing their oneness is a central goal in Vedanta.</li>
+                </ul>
+
+                <!-- Image Placeholder -->
+                <div class="image-container">
+                    <img src="{{ url_for('static', filename='images/c13.jpg') }}" >
+<img src="{{ url_for('static', filename='images/c14.jpg') }}" >
+
+                </div>
+            </div>
+        </div>
+
+        <button class="button" onclick="window.scrollTo(0,0)">Back to Top</button>
+    </div>
+
+    
+    <script>
+        function toggleContent(sectionId) {
+            var content = document.getElementById(sectionId);
+            if (content.style.display === "none" || content.style.display === "") {
+                content.style.display = "block";
+            } else {
+                content.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
